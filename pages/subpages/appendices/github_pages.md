@@ -9,13 +9,15 @@ parent: Appendices
 
 This very site is hosted (as of 2026) using GitHub Pages, a service offered for free by GitHub. Its usage is quite straightforward, especially when it is already configured. A loose knowledge of how [GitHub](https://github.com/) works, and how to write a [markdown file](https://www.markdownguide.org/) (both very easy with a bit of research) is all you need to edit and improve upon this manual.
 
-The reason this platform is so easy to work with is [Jekyll](https://jekyllrb.com/). Jekyll does all of the heavy lifting in terms of html, css, and website stuff (I honestly don't really understand web design). It also allows for themes to be easily implemented onto created sites. This site uses [Just the Docs](https://just-the-docs.com/) as its theme *(the link there is incredibly useful for understanding customization of this site)* which exists as a separate GitHub repository containing even more complicated web design stuff. In other words, the work has already been done by many people before us and we get to benefit for free.
+The reason this platform is so easy to work with is [Jekyll](https://jekyllrb.com/). Jekyll does all of the heavy lifting in terms of html, css, and website stuff (I honestly don't really understand web design). It also allows for themes to be easily implemented into created sites. This site uses [Just the Docs](https://just-the-docs.com/) as its theme *(the link there is incredibly useful for understanding customization of this site)* which exists as a separate GitHub repository containing even more complicated web design stuff. In other words, the work has already been done by many people before us and we get to benefit for free.
 
 <center><img src="../figures/vscode.png" alt="Visual Studio Code Window" width="500"></center>
-I personally like to use [Visual Studio Code](https://code.visualstudio.com/) to open a clone of the directory on my own computer for ease of editing. Through [GitHub Desktop](https://desktop.github.com/download/) it is possible to pull and push a repo to and from your computer, and create pull requests. Visual Studio Code also has similar functionality (although I find its implementation harder to use) but it has a very useful merge manager that can be opened directly through GitHub Desktop *(very convenient, I know)*.
+I personally like to use [Visual Studio Code](https://code.visualstudio.com/) to open a clone of the [GitHub Repository](https://github.com/UBCBG-Curatorial-Team/UBCBG-Plant-Records-Manual) on my own computer for ease of editing. Through the [GitHub Desktop](https://desktop.github.com/download/) app, it is possible to pull and push a GitHub repository to and from your computer, and create pull requests. Visual Studio Code also has similar functionality (although I find its implementation harder to use) but it has a very useful merge manager that can be opened directly through GitHub Desktop to sort out any version conflicts *(very convenient, I know)*.
 
 {: .note }
-The live site is deployed from the `main` branch of the repository. This means that pull requests from other branches must be merged, and then `main` must be redeployed. Redeployment is typically automatic but requires troubleshooting at times.
+The live site is deployed from the `main` branch of the repository. This means that pull requests from other branches must be merged to `main`, and then `main` must be redeployed. Redeployment is typically automatic but requires troubleshooting at times. If issues remain when redeploying, check the [GitHub status page](https://www.githubstatus.com/) to see if pages, or actions are experiencing downtime.
+
+---
 
 ### Creating a new page
 
@@ -38,17 +40,20 @@ In the case of the IrisBG section of the manual, there are sub subpages. These a
 
 >*The identity of a page as a `mainpage` or `subpage` is **not** determined by its directory, but instead by parentage in the frontmatter.*
 
-**The frontmatter** is at the very top of the markdown file, found between the two sets of `---`. I lists the page properties in the format `property: option`. In the example, the layout is `page` (`layout: page`) which is what we nearly (if not entirely) always use. Other required information is `Title`, and `permalink` (the URL address), both of which should be names in a way that makes sense for anyone else who views the source code *(the shorter the better, within reason)*. 
+**The frontmatter** is at the very top of the markdown file, found between the two sets of `---`. It lists the page properties in the format `<property>: <option>`. In the example, the layout is `page` (`layout: page`) which is what we nearly (if not entirely) always use. Other required information is `title`, and `permalink` (the URL address snippet), both of which should be named in a way that makes sense for anyone else who views the source code *(the shorter the better, within reason)*. 
 
-**To make a page a subpage**, set the `parent` field to **exactly** match the `Title` field of an existing page. Any page can be a parent page, but it must be visible in navigation for its subpages to be visible in navigation. 
+**To make a page a subpage**, set the `parent` field to ***exactly*** match the `title` field of an existing page. Any page can be a parent page, but it must be visible in navigation for its subpages to be visible in navigation. 
 >*if you would like to hide a page from the navigation bar (it will still be searchable), use `parent: hidden`.*
 
-**To properly order pages** in the navigation bar, the `nav_order` must be specified in the frontmatter. This will order the pages numerically by `nav_order`, and pages with the same `nav_order` will be grouped together in a random order within their grouping.
+**To properly order pages** in the navigation bar, the `nav_order` field must be specified in the frontmatter. This will order the pages numerically by `nav_order` rank, and pages with the same `nav_order` will be grouped together in a random order within their grouping.
 
 **The contents of the page** are anything found after the frontmatter. This must be formatted using markdown (see the [Markdown Guide](https://www.markdownguide.org/) for useful resources) which can take some getting used to compared to the usage of conventional word processors.
 
+{: .warning}
+GitHub pages seems to use a modified version of Markdown with some minor differences.
+
 ### Adding Assets and Figures
-Any images or other assets should be added to either the `figures` or `assets` folders, respectively. This is purely for the sake of organization and keeping the root directory tidy, but it also makes specifying the paths to these files much easier as only the file name will change as opposed to the whole path. This is very nice when adding images as the path is *always* `../figures/[file name]`.
+Any images or other assets should be added to either the `figures` or `assets` folders in the repository. This is purely for the sake of organization and keeping the root directory tidy, but it also makes specifying the paths to these files much easier as only the file name will change as opposed to the whole path. This is very nice when adding images as the path is *always* `../figures/[file name]`.
 
 If you would like to edit an image, replacing the image file with an *identically* named, edited image file is all you need to do (make sure the updated image is put in the same folder as the original). 
 
@@ -71,14 +76,17 @@ If you would like to edit an image, replacing the image file with an *identicall
 
 Each page starts with a title (a line starting with `#` that matches the page name). Headers for subsections use `###` at the start of the line. Anything below a header should be regular text, but bold text (text surrounded by two sets of two `*`--like`**text**`) can be used for emphasis or to start a paragraph as a sort of "header."
 
-**Italics** can be used well for emphasis *within* a paragraph, or as a note about an associated paragraph (see [here](/UBCBG-Plant-Records-Manual/github-pages/#:~:text=if%20you%20would%20like%20to%20hide%20a%20page%20from%20the%20navigation%20bar)). The formatting used for that note is `>*write your text here*`.
+***Italics*** can be used well for emphasis *within* a paragraph, or as a note about an associated paragraph (see [here](/UBCBG-Plant-Records-Manual/github-pages/#:~:text=if%20you%20would%20like%20to%20hide%20a%20page%20from%20the%20navigation%20bar)). 
+
+{: .note}
+The formatting used for that note is `>*write your text here*`, with `>` specifying an indent with a line.
 
 **For bulleted lists**, this theme looks best (in my opinion) when using the format `>-- text`. This creates an en-dash-bulleted list that is also slightly indented with a vertical line. Each line (except for the last) must be followed by `<br>` (break) to make sure that the next item starts on a new line.
 
 **Callouts** are a feature of the Just the Docs theme. These allow for the highest level of emphasis that I have been using in the creation of this site. Configuration of *new* callout types is done in the `_config.yml` file (see [Just the Docs documentation](https://just-the-docs.com/docs/ui-components/callouts/)).
 
 {: .note}
-To make a callout like this, simply type `{: .note }` into one line (make sure the line above is empty), and then on the line below, type the text that you would like to display. Make sure there is an empty line below the text. This text is enclosed in a green box, but a warning callout (`{: .warning }`) would produce a red box. Feel free to configure more callout types!
+To make a callout like this, simply type `{: .note }` into one line (make sure the line above is empty), and then on the line below, type the text that you would like to display. Make sure there is an empty line below the text. This text is enclosed in a green box, but a warning callout (`{: .warning }`) would produce a red box. Feel free to configure more callout types in `_config.yml`!
 
 ---
 
