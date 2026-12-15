@@ -5,6 +5,8 @@ permalink: /test/
 navorder: 100
 ---
 
-This is my test page for the records manual
+This is my test page
+
+this is a change
 
 <img src = "../figures/FloriaAppManager_IrisBG_connection.png" >
