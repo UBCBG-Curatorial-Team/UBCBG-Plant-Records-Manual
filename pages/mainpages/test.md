@@ -3,6 +3,7 @@ Layout: page
 title: Test Page for trainning purposes
 permalink: /test/
 navorder: 100
+parent: Glossary
 ---
 
 This is my test page
