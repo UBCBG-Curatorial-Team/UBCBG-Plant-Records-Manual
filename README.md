@@ -47,6 +47,8 @@ If that is not a viable option (perhaps if, in the future, GitHub stops hosting 
 >1) In a text editor, replace `[path to UBCBG-Plant-Records-Manual directory]` (in the first line) to the location of the site directory on **your machine**<br>
 >   -- to edit in a text editor, right click the file and select *Edit in Notepad*
 
+*Note: if the `cd` command is not working, you may be in a drive that isn't `C:`. In this case, use the command `cd /d [path to UBCBG-Plant-Records-Manual directory]` to for step 2*.
+
 > **Running the site:**<br>
 >1) Run windows_run.bat by double clicking -- *(can be run from any directory on your machine. I like to keep mine on my desktop)*<br>
 >1) To halt the site, close the running command prompt window or press `control + c` while on the running command prompt window then press y then ENTER.
